@@ -14,53 +14,71 @@ import javafx.stage.Stage;
 
 public class MainApp extends Application {
 
+    private VBox content;
+
+    private Button menuButton(String name) {
+        Button button = new Button(name);
+        button.setMaxWidth(Double.MAX_VALUE);
+        button.setAlignment(Pos.CENTER_LEFT);
+        button.setPrefHeight(45);
+        button.setStyle(
+            "-fx-background-color: transparent;" +
+            "-fx-text-fill: #B8C2D6;" +
+            "-fx-font-size: 14px;" +
+            "-fx-padding: 10 15;"
+        );
+        button.setOnAction(e -> showPage(name));
+        return button;
+    }
+
+    private void showPage(String page) {
+        content.getChildren().clear();
+
+        Label title = new Label(page);
+        title.setFont(Font.font("Arial", 30));
+        title.setTextFill(Color.WHITE);
+
+        Label description = new Label(
+            "Welcome to ORBIT " + page
+        );
+        description.setTextFill(Color.web("#8994A8"));
+
+        content.getChildren().addAll(title, description);
+    }
+
     @Override
     public void start(Stage stage) {
 
         Label logo = new Label("ORBIT");
-        logo.setFont(Font.font("Arial", 32));
+        logo.setFont(Font.font("Arial", 30));
         logo.setTextFill(Color.WHITE);
 
-        Label subtitle = new Label("MINECRAFT LAUNCHER");
-        subtitle.setTextFill(Color.web("#8994A8"));
+        VBox sidebar = new VBox(12);
+        sidebar.setPadding(new Insets(25));
+        sidebar.setPrefWidth(210);
+        sidebar.setStyle("-fx-background-color: #151D2D;");
 
-        VBox header = new VBox(5, logo, subtitle);
-        header.setAlignment(Pos.CENTER_LEFT);
-
-        Label welcome = new Label("Welcome to ORBIT");
-        welcome.setFont(Font.font("Arial", 27));
-        welcome.setTextFill(Color.WHITE);
-
-        Label description = new Label(
-            "Your Minecraft journey starts here."
-        );
-        description.setTextFill(Color.LIGHTGRAY);
-
-        Button play = new Button("PLAY MINECRAFT");
-        play.setPrefSize(220, 48);
-        play.setStyle(
-            "-fx-background-color: #3478F6;" +
-            "-fx-text-fill: white;" +
-            "-fx-font-size: 15px;" +
-            "-fx-background-radius: 10px;"
+        sidebar.getChildren().addAll(
+            logo,
+            menuButton("Home"),
+            menuButton("Versions"),
+            menuButton("Mods"),
+            menuButton("Modpacks"),
+            menuButton("Settings")
         );
 
-        Label version = new Label("Version: Not selected");
-        version.setTextFill(Color.web("#8994A8"));
+        content = new VBox(20);
+        content.setPadding(new Insets(40));
+        content.setAlignment(Pos.TOP_LEFT);
 
-        VBox content = new VBox(
-            18, welcome, description, play, version
-        );
-        content.setAlignment(Pos.CENTER);
-        content.setPadding(new Insets(30));
+        showPage("Home");
 
         BorderPane root = new BorderPane();
-        root.setTop(header);
+        root.setLeft(sidebar);
         root.setCenter(content);
-        root.setPadding(new Insets(30));
         root.setStyle("-fx-background-color: #101522;");
 
-        Scene scene = new Scene(root, 950, 600);
+        Scene scene = new Scene(root, 1000, 650);
 
         stage.setTitle("ORBIT Launcher");
         stage.setMinWidth(750);
