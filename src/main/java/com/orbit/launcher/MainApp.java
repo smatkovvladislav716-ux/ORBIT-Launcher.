@@ -31,7 +31,23 @@ private String selectedVersion = "1.20.1";
         return button;
     }
 
-    private void showPage(String page) {
+    private void showPage(String page)
+ ComboBox<String> versionBox = new ComboBox<>();
+
+versionBox.getItems().addAll(
+    "1.20.1",
+    "1.21.1",
+    "1.21.4",
+    "1.21.11"
+);
+
+versionBox.setValue(selectedVersion);
+
+versionBox.setOnAction(e ->
+    selectedVersion = versionBox.getValue()
+);
+
+content.getChildren().add(versionBox);
         content.getChildren().clear();
 
         Label title = new Label(page);
