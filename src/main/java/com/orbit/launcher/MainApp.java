@@ -15,7 +15,7 @@ import javafx.stage.Stage;
 public class MainApp extends Application {
 
     private VBox content;
-
+private String selectedVersion = "1.20.1";
     private Button menuButton(String name) {
         Button button = new Button(name);
         button.setMaxWidth(Double.MAX_VALUE);
